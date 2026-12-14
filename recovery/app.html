@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1729"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css"><script src="./shared.js" defer></script><script src="./app.js" defer></script>
+<title>Tsukuyomi · Recovery app</title></head>
+<body>
+<header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="logo" href="./"><img src="./mark.svg" alt="">TSUKUYOMI</a><a href="./#install">App details <span aria-hidden="true">↗</span></a></nav></header>
+<main class="wrap workspace">
+<section class="workspace-intro" aria-labelledby="title"><p class="kicker"><span></span> YOUR RECOVERY TOOLKIT</p><h1 id="title">Recovery <em>console.</em></h1><p class="lead">Save your plan, then choose what to share. Nothing is sent automatically.</p><div class="actions"><a class="btn primary" href="https://android.com/find" target="_blank" rel="noopener noreferrer">Open Google Find Hub ↗</a><button class="btn secondary" id="install-app" type="button" hidden>Install app</button></div></section>
+<div class="grid">
+<section class="panel" aria-labelledby="plan"><p class="index">01 / DEVICE PLAN</p><h2 id="plan">Your recovery details</h2><p>Saved only in this browser. Don’t include passwords, PINs or recovery codes.</p>
+<form id="plan-form">
+<label for="phone-name">Device nickname</label><input id="phone-name" maxlength="60" placeholder="e.g. My Android phone">
+<label for="contact-name">Trusted contact name</label><input id="contact-name" maxlength="60" autocomplete="off" placeholder="Name">
+<label for="contact-number">Trusted contact number</label><input id="contact-number" maxlength="25" autocomplete="off" inputmode="tel" type="tel" placeholder="Include country code">
+<div class="actions"><button class="btn primary">Save on this device</button><a class="btn secondary" id="contact-call" hidden>Call contact</a></div>
+<p class="status-line" id="plan-status" role="status"></p>
+</form>
+</section>
+<section class="panel" aria-labelledby="steps"><p class="index">02 / RECOVERY CHECKLIST</p><h2 id="steps">What to do first</h2><p id="progress-label">0 of 4 complete</p><progress id="progress" value="0" max="4" aria-label="Checklist progress"></progress>
+<div id="checklist">
+<label class="check"><input type="checkbox" value="find"> <span>Check Google Find Hub from a trusted device</span></label>
+<label class="check"><input type="checkbox" value="secure"> <span>Mark the phone as lost if the option is available</span></label>
+<label class="check"><input type="checkbox" value="carrier"> <span>Ask your mobile provider about suspending the SIM</span></label>
+<label class="check"><input type="checkbox" value="report"> <span>If theft is suspected, report it. Don’t confront anyone.</span></label>
+</div>
+<p class="status-line" id="check-status" role="status"></p>
+</section>
+<section class="panel full" aria-labelledby="share-title"><p class="index">03 / SHARE BY CHOICE</p><h2 id="share-title">Prepare a recovery message</h2><p>Photo and location stay on this page until you choose to share or download them. Only take or share photos you have permission to share.</p>
+<div class="share-grid">
+<div class="subpanel"><h3>Add a photo</h3><label class="file-label" for="photo">Take or choose a photo</label><input id="photo" type="file" accept="image/*" capture="environment">
+<img id="photo-preview" alt="Preview of the photo you selected" hidden><div class="actions compact"><button id="remove-photo" type="button" class="btn secondary" hidden>Remove photo</button><a id="download-photo" class="btn secondary" hidden>Download photo</a></div><p class="status-line" id="photo-status" role="status"></p>
+</div>
+<div class="subpanel"><h3>Share a location</h3><p>Use current location for a one-time map link. This is not live tracking.</p><div class="actions compact"><button id="locate" type="button" class="btn secondary">Use current location</button><button id="remove-location" type="button" class="btn secondary" hidden>Remove location</button></div><p class="status-line" id="location-status" role="status"></p>
+<p><a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a> for continuous sharing. Tap your profile → <strong>Location sharing</strong> and choose a person and duration. <a href="https://support.google.com/maps/answer/15437054?co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer">Google’s instructions</a></p></div>
+</div>
+<label for="note">What happened? <span class="muted">(optional)</span></label><textarea id="note" maxlength="600" rows="3" placeholder="Add a short note for the person you’re contacting"></textarea>
+<details><summary>Preview the text that will be shared</summary><pre id="preview"></pre></details>
+<div class="actions"><button id="share" class="btn primary" type="button">Share recovery message ↗</button><button id="copy" class="btn secondary" type="button">Copy text</button><button id="download" class="btn secondary" type="button">Download text</button></div>
+<p class="status-line" id="share-status" role="status"></p>
+</section>
+</div>
+</main><footer class="wrap footer"><span>TSUKUYOMI</span><span>No camera or location access is started automatically.</span></footer>
+</body></html>
